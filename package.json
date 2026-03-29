@@ -1,0 +1,19 @@
+{
+  "name": "hapms",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Hospital Appointment & Payment Management System",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w hapms-server\" \"npm run dev -w hapms-client\"",
+    "db:push": "npm run db:push -w hapms-server",
+    "db:seed": "npm run db:seed -w hapms-server",
+    "build": "npm run build -w hapms-client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
